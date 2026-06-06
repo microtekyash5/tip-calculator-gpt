@@ -1,0 +1,36 @@
+{
+  "name": "TipSplit — Offline Tip Calculator",
+  "short_name": "TipSplit",
+  "description": "A fast, offline-first tip calculator for splitting diner bills. No internet required.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0a1a",
+  "theme_color": "#0b0a1a",
+  "lang": "en",
+  "categories": ["utilities", "finance"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Quick Calculate",
+      "short_name": "Calculate",
+      "description": "Open TipSplit and start calculating",
+      "url": "./index.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

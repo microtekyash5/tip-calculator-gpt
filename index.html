@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="A fast, offline-first tip calculator for splitting bills with ease. Works entirely in your browser — no internet required." />
+  <meta name="theme-color" id="themeColorMeta" content="#0f0c29" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TipSplit" />
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+
+  <title>TipSplit — Offline Tip Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ============================
+       HEADER
+  ============================= -->
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">💸</span>
+        <span class="logo-text">TipSplit</span>
+      </div>
+
+      <!-- Dark / Light mode toggle -->
+      <button
+        id="themeToggle"
+        class="theme-toggle"
+        aria-label="Toggle dark mode"
+        title="Toggle light / dark mode"
+      >
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================
+       MAIN
+  ============================= -->
+  <main class="app-main" role="main">
+
+    <!-- Hero tagline -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <h1 id="heroTitle" class="hero-title">
+        Split the bill,<br />
+        <span class="gradient-text">not the friendship.</span>
+      </h1>
+      <p class="hero-subtitle">100&nbsp;% offline &bull; No ads &bull; No tracking</p>
+    </section>
+
+    <!-- ============================
+         CALCULATOR CARD
+    ============================= -->
+    <div class="card" role="region" aria-label="Tip Calculator">
+
+      <!-- Real-time mode toggle -->
+      <div class="realtime-row">
+        <span class="realtime-label" id="realtimeLabel">⚡ Real-time mode</span>
+        <label class="switch" aria-labelledby="realtimeLabel">
+          <input type="checkbox" id="realtimeToggle" role="switch" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <!-- FORM -->
+      <form id="tipForm" novalidate aria-label="Tip calculator inputs">
+
+        <!-- Bill Amount -->
+        <div class="field-group" id="billGroup">
+          <label for="billAmount" class="field-label">
+            <span aria-hidden="true">🧾</span> Total Bill Amount
+          </label>
+          <div class="input-wrap prefix-wrap">
+            <span class="affix prefix" aria-hidden="true">$</span>
+            <input
+              type="number"
+              id="billAmount"
+              name="billAmount"
+              class="field-input"
+              placeholder="125.50"
+              min="0.01"
+              step="0.01"
+              inputmode="decimal"
+              autocomplete="off"
+              aria-required="true"
+              aria-describedby="billError"
+            />
+          </div>
+          <span class="field-error" id="billError" role="alert" aria-live="polite"></span>
+        </div>
+
+        <!-- Tip Percentage -->
+        <div class="field-group" id="tipGroup">
+          <label for="tipPercent" class="field-label">
+            <span aria-hidden="true">💰</span> Tip Percentage
+          </label>
+          <div class="input-wrap select-wrap">
+            <select
+              id="tipPercent"
+              name="tipPercent"
+              class="field-input field-select"
+              aria-required="true"
+              aria-describedby="tipError"
+            >
+              <option value="10">10% — Minimal</option>
+              <option value="15">15% — Standard</option>
+              <option value="18" selected>18% — Good</option>
+              <option value="20">20% — Great</option>
+              <option value="25">25% — Exceptional</option>
+              <option value="custom">✏️  Custom…</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">&#9660;</span>
+          </div>
+          <span class="field-error" id="tipError" role="alert" aria-live="polite"></span>
+
+          <!-- Custom tip input (revealed when "Custom…" is selected) -->
+          <div class="custom-tip-wrap" id="customTipWrap" hidden aria-hidden="true">
+            <label for="customTip" class="sr-only">Custom tip percentage</label>
+            <div class="input-wrap suffix-wrap">
+              <input
+                type="number"
+                id="customTip"
+                name="customTip"
+                class="field-input"
+                placeholder="e.g. 22"
+                min="0"
+                max="100"
+                step="0.5"
+                inputmode="decimal"
+                autocomplete="off"
+                aria-describedby="customTipError"
+              />
+              <span class="affix suffix" aria-hidden="true">%</span>
+            </div>
+            <span class="field-error" id="customTipError" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Number of People (with stepper) -->
+        <div class="field-group" id="peopleGroup">
+          <label for="numPeople" class="field-label">
+            <span aria-hidden="true">👥</span> Number of People
+          </label>
+          <div class="stepper-wrap" role="group" aria-label="Number of people stepper">
+            <button type="button" id="decreaseBtn" class="stepper-btn" aria-label="Decrease number of people">&#8722;</button>
+            <input
+              type="number"
+              id="numPeople"
+              name="numPeople"
+              class="field-input stepper-input"
+              value="2"
+              min="1"
+              max="999"
+              step="1"
+              inputmode="numeric"
+              autocomplete="off"
+              aria-required="true"
+              aria-describedby="peopleError"
+              aria-label="Number of people"
+            />
+            <button type="button" id="increaseBtn" class="stepper-btn" aria-label="Increase number of people">&#43;</button>
+          </div>
+          <span class="field-error" id="peopleError" role="alert" aria-live="polite"></span>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="btn-row">
+          <button type="submit" id="calculateBtn" class="btn btn-primary">
+            <span aria-hidden="true">✦</span> Calculate
+          </button>
+          <button type="button" id="resetBtn" class="btn btn-ghost">
+            <span aria-hidden="true">↺</span> Reset
+          </button>
+        </div>
+      </form>
+
+      <!-- ============================
+           RESULTS AREA
+      ============================= -->
+      <div
+        id="result"
+        class="result-panel"
+        role="region"
+        aria-label="Calculation results"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <!-- Injected dynamically by script.js -->
+      </div>
+
+    </div><!-- /.card -->
+
+    <!-- Quick guide accordion -->
+    <details class="guide">
+      <summary class="guide-summary">
+        <span aria-hidden="true">📖</span> How to use TipSplit
+      </summary>
+      <ol class="guide-list">
+        <li>Enter the <strong>total bill amount</strong> from your receipt.</li>
+        <li>Choose a <strong>tip percentage</strong>, or pick <em>Custom…</em> to enter your own.</li>
+        <li>Set the <strong>number of people</strong> splitting the check.</li>
+        <li>Press <strong>Calculate</strong> — or enable ⚡&nbsp;Real-time mode for instant results!</li>
+      </ol>
+    </details>
+
+  </main>
+
+  <!-- ============================
+       FOOTER
+  ============================= -->
+  <footer class="app-footer" role="contentinfo">
+    <p>TipSplit &mdash; Works 100&nbsp;% offline &bull; No internet required</p>
+  </footer>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => { /* non-critical */ });
+      });
+    }
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
